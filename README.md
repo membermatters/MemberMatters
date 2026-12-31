@@ -24,9 +24,18 @@ You need **two processes running at the same time**:
 
 The frontend proxies `/api` to `localhost:8000`, so if Django is not running, login and everything else will fail. You work in the browser at `http://127.0.0.1:8080/` — not on port 8000.
 
-Keep two terminals open. Leave each server running.
+From the repo root, `memberportal`, or `src-frontend`, one command starts both:
 
-Docker (`docs/GETTING_STARTED.md`) is the production-style install. Use the steps below to hack on this fork.
+```bash
+make help
+make dev
+```
+
+That installs missing dependencies, applies migrations, loads the fixture user if the database is empty, then runs both servers. Leave it running. Press Ctrl+C to stop both.
+
+`make setup` does the install/migrate steps without starting servers. `make backend` and `make frontend` start one process each if you still want two terminals.
+
+Docker (`docs/GETTING_STARTED.md`) is the production-style install. Use the steps below to hack on this fork, or if you prefer to run each server yourself.
 
 More detail lives in [memberportal/README.md](memberportal/README.md) (Linux/Windows, Stripe webhooks, Black) and [src-frontend/README.md](src-frontend/README.md) (linting, icons, other build targets).
 
@@ -188,7 +197,7 @@ If login says the email is not verified, tick **Email verified** on the User in 
 
 ### Day-to-day
 
-Keep both terminals running. Re-run `migrate` after model changes. Stripe webhooks are optional; skip them unless you are working on billing (see [memberportal/README.md](memberportal/README.md)).
+Keep `make dev` running, or keep both terminals running if you started the servers separately. Re-run `migrate` after model changes. Stripe webhooks are optional; skip them unless you are working on billing (see [memberportal/README.md](memberportal/README.md)).
 
 ## Working on the repo
 
